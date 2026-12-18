@@ -5,6 +5,44 @@ export type ClientOptions = {
 };
 
 /**
+ * Body_transcribe_audio
+ */
+export type BodyTranscribeAudio = {
+    /**
+     * Audio
+     */
+    audio: Blob | File;
+};
+
+/**
+ * ChatMessage
+ */
+export type ChatMessage = {
+    /**
+     * Conversation Id
+     */
+    conversation_id?: string | null;
+    /**
+     * Message
+     */
+    message: string;
+};
+
+/**
+ * ChatReply
+ */
+export type ChatReply = {
+    /**
+     * Conversation Id
+     */
+    conversation_id: string;
+    /**
+     * Reply
+     */
+    reply: string;
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -16,6 +54,16 @@ export type DependencyStatus = {
      * Reachable
      */
     reachable?: boolean | null;
+};
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
 };
 
 /**
@@ -38,6 +86,44 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * Transcription
+ */
+export type Transcription = {
+    /**
+     * Text
+     */
+    text: string;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +139,53 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type SendChatMessageData = {
+    body: ChatMessage;
+    path?: never;
+    query?: never;
+    url: '/api/v1/chat';
+};
+
+export type SendChatMessageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SendChatMessageError = SendChatMessageErrors[keyof SendChatMessageErrors];
+
+export type SendChatMessageResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatReply;
+};
+
+export type SendChatMessageResponse = SendChatMessageResponses[keyof SendChatMessageResponses];
+
+export type TranscribeAudioData = {
+    body: BodyTranscribeAudio;
+    path?: never;
+    query?: never;
+    url: '/api/v1/chat/transcription';
+};
+
+export type TranscribeAudioErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type TranscribeAudioError = TranscribeAudioErrors[keyof TranscribeAudioErrors];
+
+export type TranscribeAudioResponses = {
+    /**
+     * Successful Response
+     */
+    200: Transcription;
+};
+
+export type TranscribeAudioResponse = TranscribeAudioResponses[keyof TranscribeAudioResponses];
